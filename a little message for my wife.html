@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Wife 💙</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#eaf5ff,#d9eaff,#f9fcff);
+  color:#526f8b;
+  font-family:Georgia,serif;
+  overflow-x:hidden;
+}
+.page{
+  display:none;
+  min-height:100vh;
+  padding:35px 16px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.page.active{display:flex;animation:fade .7s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.container{
+  width:100%;max-width:660px;margin:auto;
+  padding:35px 23px;
+  background:rgba(255,255,255,.93);
+  border:1px solid white;border-radius:25px;
+  box-shadow:0 12px 35px #7399bb25;
+}
+h1{font-size:29px;color:#6696bd;margin-bottom:17px}
+h2{color:#709fc3;margin-bottom:15px}
+p{font-size:15.5px;line-height:1.9;margin:15px 0}
+button{
+  border:0;border-radius:30px;padding:13px 25px;
+  margin:10px 5px 0;background:#8eb9dc;color:white;
+  font-size:14px;cursor:pointer;transition:.25s;
+}
+button:hover{background:#6798c0;transform:translateY(-2px)}
+.secondary{background:#dcebf6;color:#527797}
+.small{font-size:12px;opacity:.75}
+
+/* floating hearts */
+.heart{
+  position:fixed;bottom:-30px;color:#91b9d9;
+  pointer-events:none;opacity:.6;z-index:0;
+  animation:float 9s linear forwards;
+}
+@keyframes float{
+  0%{transform:translateY(0);opacity:0}
+  15%{opacity:.6}
+  100%{transform:translateY(-110vh) rotate(35deg);opacity:0}
+}
+
+/* bouquet */
+.bouquet-wrap{
+  width:100%;max-width:500px;
+  margin:5px auto 15px;position:relative;
+}
+.bouquet-svg{
+  width:100%;height:auto;display:block;
+  overflow:visible;
+  filter:drop-shadow(0 12px 12px #536f8c25);
+  animation:bouquetFloat 4s ease-in-out infinite alternate;
+}
+@keyframes bouquetFloat{
+  from{transform:translateY(3px)}
+  to{transform:translateY(-5px)}
+}
+.love-tag{
+  position:absolute;right:-4px;top:35%;
+  z-index:3;width:100px;padding:12px 6px;
+  background:#fffdf6;border:1px solid #d7e2e9;
+  box-shadow:2px 5px 12px #50677a30;
+  color:#6688a6;transform:rotate(8deg);
+  font-size:11px;line-height:1.5;
+}
+.love-tag:before{
+  content:"♡";display:block;font-size:20px;color:#8eb9dc;
+}
+
+/* Roblox gallery */
+.gallery{display:grid;grid-template-columns:1fr;gap:20px;margin:24px 0}
+.photo-frame{
+  padding:8px;background:white;border:3px solid #b3d6ef;
+  border-radius:18px;box-shadow:0 6px 17px #5a8cb022;
+}
+.photo-frame img{
+  width:100%;height:auto;max-height:420px;
+  object-fit:contain;display:block;border-radius:10px;cursor:pointer;
+}
+.photo-caption{font-size:12px;margin:9px 0 3px}
+
+/* envelope */
+.envelope-area{width:220px;height:145px;margin:35px auto;cursor:pointer}
+.envelope{
+  width:100%;height:100%;position:relative;
+  background:#a9cce8;border-radius:8px;
+  box-shadow:0 8px 18px #5082b433;
+}
+.envelope:before{
+  content:"";position:absolute;bottom:0;left:0;
+  border-left:110px solid transparent;
+  border-right:110px solid transparent;
+  border-bottom:90px solid #82b1d8;z-index:2;
+}
+.flap{
+  position:absolute;top:0;left:0;width:0;height:0;
+  border-left:110px solid transparent;
+  border-right:110px solid transparent;
+  border-top:85px solid #6f9fc8;
+  transform-origin:top;transition:transform .8s;z-index:3;
+}
+.envelope.open .flap{transform:rotateX(180deg)}
+.letter{
+  display:none;padding:23px 19px;margin-top:20px;
+  background:white;border:1px solid #d7e8f5;
+  border-radius:17px;box-shadow:0 8px 22px #5082b422;
+  text-align:left;animation:fade .8s ease;
+}
+.letter.show{display:block}
+.signature{text-align:right;color:#719cbd;margin-top:25px}
+
+/* image viewer */
+#imageViewer{
+  display:none;position:fixed;inset:0;
+  background:#1e3249eF;z-index:30;
+  align-items:center;justify-content:center;padding:15px;
+}
+#imageViewer.show{display:flex}
+#largeImage{
+  max-width:95%;max-height:90vh;
+  object-fit:contain;border:3px solid white;border-radius:12px;
+}
+
+@media(min-width:600px){
+  .gallery{grid-template-columns:1fr 1fr}
+  .container{padding:42px 38px}
+}
+@media(max-width:390px){
+  .love-tag{width:82px;font-size:10px;right:-3px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+<div class="container">
+<div style="font-size:53px">💙</div>
+<h1>Hi, baby.</h1>
+<p>Can I bother you for a little while?</p>
+<p class="small">I made something for you.</p>
+<button onclick="showPage(2)">Yes, baby 💗</button>
+<button class="secondary" onclick="showNo()">No</button>
+<p id="noMessage" style="display:none">
+That's okay, baby. Take your time. I'll respect your space.
+Just know that this little message was made especially for you.
+</p>
+</div>
+</section>
+
+<!-- PAGE 2: FLOWERS -->
+<section class="page" id="page2">
+<div class="container">
+<h1>For You, My Love</h1>
+
+<div class="bouquet-wrap">
+<div class="love-tag"><strong>I love you,<br>wife. 💙</strong></div>
+
+<svg class="bouquet-svg" viewBox="0 0 500 510"
+xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+<linearGradient id="wrap" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff"/>
+<stop offset=".55" stop-color="#e8f2fa"/>
+<stop offset="1" stop-color="#b8d2e7"/>
+</linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#e1effa"/>
+<stop offset=".5" stop-color="#9bbbd5"/>
+<stop offset="1" stop-color="#668baa"/>
+</linearGradient>
+<linearGradient id="white" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff"/>
+<stop offset=".7" stop-color="#f4f6f5"/>
+<stop offset="1" stop-color="#cbd9e3"/>
+</linearGradient>
+<linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#a9c1a0"/>
+<stop offset="1" stop-color="#52765c"/>
+</linearGradient>
+
+<!-- Lily with six curved petals -->
+<g id="blueLily">
+ <g fill="url(#blue)" stroke="#7598b4" stroke-width="1.5">
+  <path d="M0 3 C-17 -12 -27 -48 -8 -88 C-2 -101 4 -101 9 -87 C27 -48 18 -12 0 3Z"/>
+  <path d="M0 3 C-17 -12 -27 -48 -8 -88 C-2 -101 4 -101 9 -87 C27 -48 18 -12 0 3Z" transform="rotate(60)"/>
+  <path d="M0 3 C-17 -12 -27 -48 -8 -88 C-2 -101 4 -101 9 -87 C27 -48 18 -12 0 3Z" transform="rotate(120)"/>
+  <path d="M0 3 C-17 -12 -27 -48 -8 -88 C-2 -101 4 -101 9 -87 C27 -48 18 -12 0 3Z" transform="rotate(180)"/>
+  <path d="M0 3 C-17 -12 -27 -48 -8 -88 C-2 -101 4 -101 9 -87 C27 -48 18 -12 0 3Z" transform="rotate(240)"/>
+  <path d="M0 3 C-17 -12 -27 -48 -8 -88 C-2 -101 4 -101 9 -87 C27 -48 18 -12 0 3Z" transform="rotate(300)"/>
+ </g>
+ <g fill="none" stroke="#e8f2f8" stroke-width="2">
+  <path d="M0 0 Q-4 -42 0 -88"/>
+  <path d="M0 0 Q25 -37 9 -85"/>
+  <path d="M0 0 Q-25 -37 -8 -85"/>
+  <path d="M0 0 Q40 -20 72 -44"/>
+  <path d="M0 0 Q-40 -20 -72 -44"/>
+ </g>
+ <circle r="8" fill="#c6a36a"/>
+ <g fill="#e4c487" stroke="#b18b53" stroke-width="2">
+  <path d="M0 0L-17 -32 M0 0L17 -32 M0 0L0 -40" fill="none"/>
+  <circle cx="-17" cy="-32" r="3"/>
+  <circle cx="17" cy="-32" r="3"/>
+  <circle cx="0" cy="-40" r="3"/>
+ </g>
+</g>
+
+<g id="whiteLily">
+ <g fill="url(#white)" stroke="#d0dce4" stroke-width="1.5">
+  <path d="M0 3 C-17 -12 -27 -48 -8 -88 C-2 -101 4 -101 9 -87 C27 -48 18 -12 0 3Z"/>
+  <path d="M0 3 C-17 -12 -27 -48 -8 -88 C-2 -101 4 -101 9 -87 C27 -48 18 -12 0 3Z" transform="rotate(60)"/>
+  <path d="M0 3 C-17 -12 -27 -48 -8 -88 C-2 -101 4 -101 9 -87 C27 -48 18 -12 0 3Z" transform="rotate(120)"/>
+  <path d="M0 3 C-17 -12 -27 -48 -8 -88 C-2 -101 4 -101 9 -87 C27 -48 18 -12 0 3Z" transform="rotate(180)"/>
+  <path d="M0 3 C-17 -12 -27 -48 -8 -88 C-2 -101 4 -101 9 -87 C27 -48 18 -12 0 3Z" transform="rotate(240)"/>
+  <path d="M0 3 C-17 -12 -27 -48 -8 -88 C-2 -101 4 -101 9 -87 C27 -48 18 -12 0 3Z" transform="rotate(300)"/>
+ </g>
+ <g fill="none" stroke="#dce7ed" stroke-width="2">
+  <path d="M0 0 Q-4 -42 0 -88"/>
+  <path d="M0 0 Q25 -37 9 -85"/>
+  <path d="M0 0 Q-25 -37 -8 -85"/>
+  <path d="M0 0 Q40 -20 72 -44"/>
+  <path d="M0 0 Q-40 -20 -72 -44"/>
+ </g>
+ <circle r="8" fill="#d6b477"/>
+ <g fill="#e4c487" stroke="#b18b53" stroke-width="2">
+  <path d="M0 0L-17 -32 M0 0L17 -32 M0 0L0 -40" fill="none"/>
+  <circle cx="-17" cy="-32" r="3"/>
+  <circle cx="17" cy="-32" r="3"/>
+  <circle cx="0" cy="-40" r="3"/>
+ </g>
+</g>
+
+<g id="tinyFlower">
+ <g fill="#fff">
+  <ellipse cx="0" cy="-8" rx="4" ry="8"/>
+  <ellipse cx="0" cy="-8" rx="4" ry="8" transform="rotate(60)"/>
+  <ellipse cx="0" cy="-8" rx="4" ry="8" transform="rotate(120)"/>
+  <ellipse cx="0" cy="-8" rx="4" ry="8" transform="rotate(180)"/>
+  <ellipse cx="0" cy="-8" rx="4" ry="8" transform="rotate(240)"/>
+  <ellipse cx="0" cy="-8" rx="4" ry="8" transform="rotate(300)"/>
+ </g>
+ <circle r="3" fill="#dfc28b"/>
+</g>
+</defs>
+
+<!-- Back wrapping -->
+<path d="M70 260 L105 80 Q250 155 415 75 L460 280 L345 465 L155 465Z"
+fill="url(#wrap)" stroke="#b9d1e3" stroke-width="2"/>
+<path d="M95 250 L45 150 Q140 205 210 235 L165 450Z"
+fill="#f9fcff" stroke="#d4e2eb" stroke-width="2"/>
+<path d="M405 245 L455 150 Q365 205 295 235 L345 450Z"
+fill="#edf5fb" stroke="#c7dbe9" stroke-width="2"/>
+
+<!-- Stems -->
+<g fill="none" stroke="#66866d" stroke-width="5" stroke-linecap="round">
+ <path d="M250 200Q220 340 250 435"/>
+ <path d="M250 200Q285 340 270 435"/>
+ <path d="M140 250Q190 350 225 435"/>
+ <path d="M360 250Q310 350 290 435"/>
+ <path d="M200 240Q210 350 240 435"/>
+ <path d="M310 240Q300 350 280 435"/>
+</g>
+
+<!-- Leaves -->
+<g fill="url(#green)" stroke="#55775e" stroke-width="2">
+ <path d="M235 345Q105 270 130 340Q160 390 235 345Z"/>
+ <path d="M275 345Q405 270 380 340Q350 390 275 345Z"/>
+ <path d="M215 390Q105 345 145 405Q175 435 215 390Z"/>
+ <path d="M295 390Q405 345 365 405Q335 435 295 390Z"/>
+ <path d="M205 315Q145 225 155 285Q170 320 205 315Z"/>
+ <path d="M305 315Q365 225 355 285Q340 320 305 315Z"/>
+ <path d="M245 410Q175 365 190 415Q210 440 245 410Z"/>
+ <path d="M275 410Q345 365 330 415Q310 440 275 410Z"/>
+</g>
+<g fill="none" stroke="#c9dac4" stroke-width="2">
+ <path d="M135 340Q180 345 230 345"/>
+ <path d="M375 340Q330 345 280 345"/>
+ <path d="M150 400Q185 390 215 390"/>
+ <path d="M360 400Q325 390 295 390"/>
+</g>
+
+<!-- Main lilies -->
+<use href="#blueLily" transform="translate(130 160) rotate(-16) scale(.82)"/>
+<use href="#whiteLily" transform="translate(250 90) scale(.91)"/>
+<use href="#whiteLily" transform="translate(380 160) rotate(16) scale(.82)"/>
+<use href="#whiteLily" transform="translate(185 255) rotate(-18) scale(.67)"/>
+<use href="#blueLily" transform="translate(320 250) rotate(18) scale(.69)"/>
+<use href="#blueLily" transform="translate(250 205) rotate(5) scale(.58)"/>
+
+<!-- Baby's breath -->
+<g fill="none" stroke="#809f83" stroke-width="2">
+ <path d="M130 205L100 170L85 155 M130 205L155 170L175 150"/>
+ <path d="M380 210L410 170L430 155 M380 210L355 170L335 150"/>
+ <path d="M250 260L220 215L205 195 M250 260L280 215L300 195"/>
+</g>
+<g>
+ <use href="#tinyFlower" x="85" y="155"/>
+ <use href="#tinyFlower" x="100" y="170"/>
+ <use href="#tinyFlower" x="155" y="170"/>
+ <use href="#tinyFlower" x="175" y="150"/>
+ <use href="#tinyFlower" x="430" y="155"/>
+ <use href="#tinyFlower" x="410" y="170"/>
+ <use href="#tinyFlower" x="355" y="170"/>
+ <use href="#tinyFlower" x="335" y="150"/>
+ <use href="#tinyFlower" x="205" y="195"/>
+ <use href="#tinyFlower" x="220" y="215"/>
+ <use href="#tinyFlower" x="300" y="195"/>
+ <use href="#tinyFlower" x="280" y="215"/>
+</g>
+
+<!-- Front wrapping -->
+<path d="M85 265Q250 320 415 265L345 470Q250 510 155 470Z"
+fill="url(#wrap)" stroke="#c7dbe9" stroke-width="2"/>
+<path d="M85 265Q145 350 155 470M415 265Q355 350 345 470"
+fill="none" stroke="#d1e2ed" stroke-width="2"/>
+<path d="M250 320L250 495" fill="none" stroke="#d9e6ef" stroke-width="2"/>
+<path d="M115 290Q165 380 185 465M385 290Q335 380 315 465"
+fill="none" stroke="#e1eaf0" stroke-width="2"/>
+
+<!-- Ribbon -->
+<path d="M250 390Q210 355 180 380Q190 420 250 415Z"
+fill="#a5c4dc" stroke="#769bb9" stroke-width="2"/>
+<path d="M270 390Q310 355 340 380Q330 420 270 415Z"
+fill="#a5c4dc" stroke="#769bb9" stroke-width="2"/>
+<path d="M245 400L210 465L258 435Z"
+fill="#789fbe" stroke="#668eae" stroke-width="2"/>
+<path d="M275 400L310 465L262 435Z"
+fill="#789fbe" stroke="#668eae" stroke-width="2"/>
+<ellipse cx="260" cy="400" rx="18" ry="13"
+fill="#d7e8f4" stroke="#779bb8" stroke-width="2"/>
+<circle cx="260" cy="400" r="5" fill="#789fbe"/>
+
+<!-- Butterflies -->
+<g transform="translate(65 105) rotate(-15)">
+ <path d="M0 0Q-35 -40 -36 -5Q-28 15 0 5Z" fill="#c3dced" stroke="#759bb9"/>
+ <path d="M0 0Q35 -40 36 -5Q28 15 0 5Z" fill="#f4fbff" stroke="#759bb9"/>
+ <path d="M0 0Q-25 15 -17 32Q-5 35 0 5Z" fill="#9ebfd9" stroke="#759bb9"/>
+ <path d="M0 0Q25 15 17 32Q5 35 0 5Z" fill="#dcecf7" stroke="#759bb9"/>
+ <path d="M0 -2L0 15" stroke="#557c9d" stroke-width="2"/>
+</g>
+<g transform="translate(435 105) rotate(15) scale(.7)">
+ <path d="M0 0Q-35 -40 -36 -5Q-28 15 0 5Z" fill="#c3dced" stroke="#759bb9"/>
+ <path d="M0 0Q35 -40 36 -5Q28 15 0 5Z" fill="#f4fbff" stroke="#759bb9"/>
+ <path d="M0 0Q-25 15 -17 32Q-5 35 0 5Z" fill="#9ebfd9" stroke="#759bb9"/>
+ <path d="M0 0Q25 15 17 32Q5 35 0 5Z" fill="#dcecf7" stroke="#759bb9"/>
+ <path d="M0 -2L0 15" stroke="#557c9d" stroke-width="2"/>
+</g>
+</svg>
+</div>
+
+<p><strong>These flowers are for you, baby.</strong></p>
+<p>
+I'm sorry I wasn't there for you when you were expecting us to spend
+that moment together. I know how much it meant to you, and I'm truly
+sorry that I wasn't there when you needed me.
+</p>
+<button onclick="showPage(3)">Continue, baby →</button>
+</div>
+</section>
+
+<!-- PAGE 3: ROBLOX -->
+<section class="page" id="page3">
+<div class="container">
+<h1>Our Little Memories</h1>
+<p>Some of my favorite moments with you. 💙</p>
+
+<div class="gallery">
+<div class="photo-frame">
+<img src="content://com.android.externalstorage.documents/document/primary%3Aroblox%2Fpicture%202.jpeg"
+alt="Our Roblox memory" onclick="openImage(this.src)">
+<p class="photo-caption">A little memory with you ♡</p>
+</div>
+<div class="photo-frame">
+<img src="picture 2.jpeg"
+alt="Another Roblox memory" onclick="openImage(this.src)">
+<p class="photo-caption">One of my favorite moments ♡</p>
+</div>
+</div>
+
+<p>
+Thank you for everything you do for me, baby. I love you so much,
+always. I appreciate every little thing you give me and all the effort
+you make for us. Thank you for being such a patient and understanding girlfriend.
+</p>
+<p>
+I hope everything gets better soon and that we can play together again,
+make more memories, and enjoy our little moments together.
+</p>
+<p><strong>I love you, baby.</strong></p>
+<button onclick="showPage(4)">One More Thing →</button>
+</div>
+</section>
+
+<!-- PAGE 4: LETTER -->
+<section class="page" id="page4">
+<div class="container">
+<h1>A Little Letter for You</h1>
+<p>There's something I want you to read, baby.</p>
+
+<div class="envelope-area" onclick="openLetter()">
+<div class="envelope" id="envelope"><div class="flap"></div></div>
+</div>
+<p class="small" id="envelopeHint">Tap the envelope to open it 💌</p>
+
+<div class="letter" id="letter">
+<h2>A Letter From My Heart</h2>
+
+<p>
+Baby, I acknowledge my mistakes. I understand why you felt upset and
+why you were sad during that time. I'm truly sorry for not being there
+for you, especially during the moment when you were expecting me to be
+there and spend Christmas together with you. I know I can't change what
+happened anymore, and I'm really sorry that I wasn't able to give you
+what you expected from me at that moment. I may not have intended to
+hurt you, but I know that I still did, and for that, I sincerely apologize.
+</p>
+
+<p>
+I want you to know that you are important to me. That's why your
+messages affected me so much, especially during the times when you
+became cold towards me and when I really wanted to talk to you and
+hear your voice. Honestly, I've been missing you so much. I miss the
+person you are, my wife, my girlfriend, and my baby.
+</p>
+
+<p>
+I also don't want you to feel that I don't appreciate your efforts.
+Even when you aren't feeling okay, you still make an effort to talk
+to me. I'm really thankful for that because even during the times
+when you left me, you never made me feel like I was completely alone.
+I hope you can forgive me because I still want us to experience all
+the things we've talked about, like celebrating together, cooking
+together, and making beautiful memories together.
+</p>
+
+<p>
+I'm sorry, baby. I understand that saying sorry isn't enough, and
+that's why I want to show you through my actions how much you mean
+to me. Your feelings matter to me, and it's important to me that we
+work things out and that you feel valued, loved, and appreciated.
+</p>
+
+<p class="signature">
+With all my love,<br>
+Your baby. 💙
+</p>
+<div style="text-align:center">
+<button onclick="showPage(5)">Continue, my love →</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="page5">
+<div class="container">
+<div style="font-size:55px">🩵</div>
+<h1>A Little Reminder</h1>
+<p>No matter how things are right now, I hope you never forget how much you mean to me.</p>
+<p>
+I know that things may not always go the way we want them to,
+but I still want to make more memories with you, laugh with you,
+play with you, and experience the little things we've always talked about.
+</p>
+<p>
+I don't expect you to forget what happened right away.
+Take your time, baby. I'll do my best to make you feel loved,
+appreciated, and important through my actions.
+</p>
+<p>Thank you for being my baby. I love you, always and in all ways.</p>
+<div style="font-size:45px;margin:20px">💙🤍💙</div>
+<p><strong>Forever your baby.</strong></p>
+<button onclick="showPage(1)">Read Again ↻</button>
+</div>
+</section>
+
+<!-- IMAGE VIEWER -->
+<div id="imageViewer" onclick="closeImage()">
+<img id="largeImage" src="" alt="Enlarged Roblox memory">
+</div>
+
+<script>
+function showPage(number){
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
+  document.getElementById("page"+number).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showNo(){
+  document.getElementById("noMessage").style.display="block";
+}
+
+function openLetter(){
+  document.getElementById("envelope").classList.add("open");
+  document.getElementById("letter").classList.add("show");
+  document.getElementById("envelopeHint").innerText="Your letter is open, baby 💙";
+}
+
+function openImage(source){
+  document.getElementById("largeImage").src=source;
+  document.getElementById("imageViewer").classList.add("show");
+}
+
+function closeImage(){
+  document.getElementById("imageViewer").classList.remove("show");
+}
+
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="♥";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(12+Math.random()*20)+"px";
+  heart.style.animationDuration=(6+Math.random()*6)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),12000);
+}
+
+setInterval(createHeart,1000);
+</script>
+
+</body>
+</html>
+html>
